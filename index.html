@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Real World Is Not a Dropdown Menu: Why Fixed-Label Vision Models Break Down — overshoot</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="site-header__logo" href="https://overshoot.ai">
+      <img src="overshoot_logo.png" alt="overshoot">
+    </a>
+    <nav class="site-header__nav">
+      <a href="https://overshoot.ai">Platform</a>
+      <a href="https://docs.overshoot.ai">Documentation</a>
+      <a href="#">Blog</a>
+    </nav>
+    <a class="site-header__yc" href="https://www.ycombinator.com/companies/overshoot" target="_blank" rel="noopener noreferrer">
+      <img src="yc_logo.png" alt="Y Combinator">
+    </a>
+  </header>
+
+  <main class="article">
+    <a class="back-link" href="#">&larr; Back to all posts</a>
+
+    <h1>The Real World Is Not a Dropdown Menu: Why Fixed-Label Vision Models Break Down</h1>
+
+    <div class="meta">
+      <span>Joseph Scharpf</span>
+      <span>July 7, 2026</span>
+    </div>
+
+    <section class="post-section">
+      <h2>A Simple Assumption With Big Limits</h2>
+      <div class="section-divider"></div>
+      <p>Computer vision has seen tremendous progress in the last decade. Vision models can classify images, detect objects, produce pixel-level segmentations, analyze medical imagery, discover defects, and retrieve visual data from huge repositories. In the right constrained domain, today&rsquo;s systems can provide very strong results.</p>
+      <p>But many computer vision models have a simple underlying assumption: they are classifying visual data into a fixed set of output labels.</p>
+      <p>Such a paradigm makes sense for a constrained vision task. A model trained on digits only has to distinguish between ten possible digits. Similarly, a model trained on cats, dogs, cars, and airplanes only has to choose between those four categories. However, this approach fails to capture many real-world use cases, where the model has to reason about an open world of concepts.</p>
+      <p>Some of the ways visual recognition systems fail in the real world include:</p>
+      <ul>
+        <li>Understanding or describing objects that the model has not seen before.</li>
+        <li>Describing rare or anomalous phenomena.</li>
+        <li>Matching a visual observation against a description, such as &ldquo;the image shows X.&rdquo;</li>
+        <li>Answering unusual questions that the model was not trained on.</li>
+      </ul>
+    </section>
+
+    <section class="post-section">
+      <h2>The Fixed-Label Era</h2>
+      <div class="section-divider"></div>
+      <p>Computer vision systems are often built on the following setup: acquire and curate a labeled dataset, train a vision model to recognize visual observations as belonging to a fixed set of labels, and use that model to perform classification.</p>
+      <p>Two major types of models used for these computer vision systems are Convolutional Neural Networks, or CNNs, and Vision Transformers, or ViTs. Both can be used for vision classification tasks, with CNNs learning hierarchical patterns in images through convolution filter operations and ViTs dividing images into patches before analyzing context with self-attention.</p>
+      <p>The major limitation of these vision systems is not necessarily the architecture itself.</p>
+      <p>It is the fixed set of output labels. While CNNs and ViTs can learn rich visual patterns, many supervised classification systems are still constrained to differentiate between a fixed set of classes.</p>
+    </section>
+
+    <section class="post-section">
+      <h2>Where Fixed Labels Fail</h2>
+      <div class="section-divider"></div>
+      <p>A fixed set of output labels works well for narrow domains.</p>
+      <p>The real world, however, is filled with use cases that go beyond distinguishing between a handful of classes.</p>
+      <p>The real world often contains new objects, rare corner cases, and anomalous observations that are not found in the training set. It also contains questions and descriptions that a vision system was not explicitly trained to answer. For example, a robot may need to follow an instruction like &ldquo;pick up the red cup next to the laptop,&rdquo; which requires reasoning about objects, attributes, and spatial relationships rather than choosing from a single fixed category.</p>
+      <p>A real-world manufacturing system might require a vision system to analyze defects. A binary &ldquo;good&rdquo; or &ldquo;bad&rdquo; label is not sufficient to describe the defect, its nature, or its likely cause.</p>
+    </section>
+
+    <section class="post-section">
+      <h2>What Real-World Vision Systems Need</h2>
+      <div class="section-divider"></div>
+      <p>Real-world vision systems need to perform open-ended reasoning to answer questions such as: What is happening here? What is a valid description of what I am seeing? What changed from the last image to this image? Does this image depict X or not? Does this image contain evidence for claim X?</p>
+      <p>This requires systems that move from a closed set of possible answers, such as class labels, to more open-ended answers that are grounded in what the image shows.</p>
+      <p>Traditional image classification tasks have a fixed set of answers. Newer tasks move toward more open-ended outputs, such as captions, descriptions, retrieval results, or natural language answers. Such a shift represents a change from interfaces where the user asks &ldquo;what is this image?&rdquo; and the system answers with a label, to interfaces where the user asks &ldquo;does this image depict X?&rdquo; and the system answers using natural language.</p>
+      <p>A different approach to the problem involves zero-shot or few-shot methods. Such approaches attempt to allow the model to reason about concepts not present in the training set by using broader sources of supervision, such as natural language, or by adapting from a small number of examples.</p>
+    </section>
+
+    <section class="post-section">
+      <h2>Zero-Shot Image Classification Using Natural Language Supervision</h2>
+      <div class="section-divider"></div>
+      <p>Zero-shot image classification using natural language supervision is one approach to this traditional label problem.</p>
+      <p>CLIP, or Contrastive Language-Image Pre-training, uses a large-scale dataset of 400 million image-text pairs collected from the internet. The model uses an image encoder and a text encoder, both projecting their outputs into a shared embedding space (Radford et al., 2021).</p>
+      <p>During training, for every batch of image-text pairs, the model compares image and text embeddings using cosine similarity. It learns to bring the embeddings of correct image-text pairs closer together while pushing apart the embeddings of incorrect image-text pairs (Radford et al., 2021). Essentially, the model learns associations between visual concepts and language without being explicitly trained for one specific computer vision task.</p>
+      <p>One of the interesting properties of CLIP is that it can perform zero-shot classification. Given an image, the model can compare natural language prompt options and select the one that is the best match. In practice, this means one can use prompts such as &ldquo;a photo of a cat&rdquo; or &ldquo;a photo of a dog&rdquo; as candidate descriptions and select the one with the highest cosine similarity to the image embedding.</p>
+      <p>This approach does not require hard-coding a set of classes into the model. Instead, class labels can be provided as natural language prompts to the text encoder.</p>
+      <p>It is important to note that the usefulness of such approaches is highly contextual and depends on the exact task, prompt design, and distance of test examples from the training distribution. Nevertheless, such methods provide a valuable shift from fixed output classes toward reasoning about natural language descriptions.</p>
+    </section>
+
+    <section class="post-section">
+      <h2>From CLIP to Modern VLMs</h2>
+      <div class="section-divider"></div>
+      <p>While CLIP is a powerful tool for zero-shot image classification and image-text retrieval, it is not a fully fledged vision-language assistant. Given an image, CLIP does not directly generate free-form natural language captions or answers. Modern vision-language models, or VLMs, go beyond this limitation by operating on both vision and language modalities at once.</p>
+      <p>One approach, used by LLaVA (Liu et al., 2023), is to connect a vision encoder with a large language model using a projection layer. The vision encoder generates embeddings of the input image, and the projection layer, usually a single linear layer or sometimes a small neural network, maps these embeddings into a space the language model can process alongside text tokens. Another approach, used by Flamingo (Alayrac et al., 2022), connects vision and language through cross-attention layers. The general idea behind these models is to allow the language model to use visual information while performing downstream tasks such as captioning, visual question answering, and multimodal dialogue.</p>
+      <p>Such models operate with a different interface. Rather than only retrieving existing captions or matching an image to candidate prompts, they can generate natural language responses given an image input.</p>
+      <p>Specifically, a traditional CNN-based image classifier works as follows:</p>
+      <p class="post-pipeline"><strong>image in, class label out.</strong></p>
+      <p>A CLIP-based zero-shot classifier works as follows:</p>
+      <p class="post-pipeline"><strong>image plus a list of potential prompts in, best matching prompt out.</strong></p>
+      <p>A modern vision-language model works as follows:</p>
+      <p class="post-pipeline"><strong>image and prompt in, natural language response out.</strong></p>
+      <p>This is much closer to how humans operate. Rather than only classifying images into existing categories, we interpret what an image might mean. These vision-language models are more expressive than traditional fixed-label classifiers and can be used for a variety of tasks, from captioning to complex visual dialogues.</p>
+    </section>
+
+    <section class="post-section">
+      <h2>Where Do We Go from Here?</h2>
+      <div class="section-divider"></div>
+      <p>Fixed-label vision systems are unlikely to disappear. For narrow use cases, a carefully designed CNN or ViT can provide excellent results with minimal resources. However, for many open-ended real-world use cases, such approaches are insufficient.</p>
+      <p>Human oversight is also likely to remain important, especially in cases where a vision system needs to make a judgment call about ambiguous evidence. Future research will also likely involve finding better ways to ground vision systems in reality, ensuring that captions, labels, or answers generated by vision systems actually correspond to what is present in the image.</p>
+      <p>Fixed-label systems have allowed computer vision to achieve excellent results in narrow domains. However, the real world is rarely confined to a small set of categories. Zero-shot approaches using natural language supervision, along with modern vision-language models, allow us to think about new ways of interacting with vision systems beyond choosing between a few fixed options.</p>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
