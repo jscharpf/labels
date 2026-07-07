@@ -6,7 +6,7 @@ Computer vision has seen tremendous progress in the last decade. Vision models c
 
 But many computer vision models have a simple underlying assumption: they are classifying visual data into a fixed set of output labels.
 
-Such a paradigm makes sense for a constrained vision task. A model trained on digits only has to distinguish between ten possible digits. Similarly, a model trained on cats, dogs, cars, and airplanes only has to choose between those four categories. However, this approach fails to capture many real-world use cases, where the model has to reason about an open world of concepts.
+Such a paradigm makes sense for a constrained vision task. A model trained on digits only has to distinguish between ten possible digits. Similarly, a model trained on cats, dogs, cars, and airplanes only has to choose between those four categories. However, this approach fails to capture many real-world use cases, where the model has to reason about a wide range of concepts.
 
 Some of the ways visual recognition systems fail in the real world include:
 
