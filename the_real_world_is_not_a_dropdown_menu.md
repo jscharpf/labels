@@ -21,6 +21,8 @@ Computer vision systems are often built on the following setup: acquire and cura
 
 Two major types of models used for these computer vision systems are Convolutional Neural Networks, or CNNs, and Vision Transformers, or ViTs. Both can be used for vision classification tasks, with CNNs learning hierarchical patterns in images through convolution filter operations and ViTs dividing images into patches before analyzing context with self-attention.
 
+**Image → CNN / ViT → fixed class label prediction**
+
 The major limitation of these vision systems is not necessarily the architecture itself. 
 
 It is the fixed set of output labels. While CNNs and ViTs can learn rich visual patterns, many supervised classification systems are still constrained to differentiate between a fixed set of classes.
