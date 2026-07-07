@@ -53,6 +53,13 @@
       <p>Computer vision systems are often built on the following setup: acquire and curate a labeled dataset, train a vision model to recognize visual observations as belonging to a fixed set of labels, and use that model to perform classification.</p>
       <p>Two major types of models used for these computer vision systems are Convolutional Neural Networks, or CNNs, and Vision Transformers, or ViTs. Both can be used for vision classification tasks, with CNNs learning hierarchical patterns in images through convolution filter operations and ViTs dividing images into patches before analyzing context with self-attention.</p>
       <p class="post-pipeline"><strong>Image &rarr; CNN / ViT &rarr; fixed class label prediction</strong></p>
+      <figure class="post-figure">
+        <picture>
+          <source srcset="cnn.webp" type="image/webp">
+          <img src="cnn.png" alt="CNN classifier diagram: image to feature extraction to fixed class probabilities" width="1820" height="864" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>A traditional CNN classifier extracts visual features from an image, passes them through a classifier, and outputs probabilities over a fixed set of classes. Source: adapted from IONOS Digital Guide.</figcaption>
+      </figure>
       <p>The major limitation of these vision systems is not necessarily the architecture itself.</p>
       <p>It is the fixed set of output labels. While CNNs and ViTs can learn rich visual patterns, many supervised classification systems are still constrained to differentiate between a fixed set of classes.</p>
     </section>
@@ -80,8 +87,22 @@
       <div class="section-divider"></div>
       <p>Zero-shot image classification using natural language supervision is one approach to this traditional label problem.</p>
       <p>CLIP, or Contrastive Language-Image Pre-training, uses a large-scale dataset of 400 million image-text pairs collected from the internet. The model uses an image encoder and a text encoder, both projecting their outputs into a shared embedding space (Radford et al., 2021).</p>
+      <figure class="post-figure">
+        <picture>
+          <source srcset="clip.webp" type="image/webp">
+          <img src="clip.png" alt="CLIP contrastive image-text embedding space diagram" width="1672" height="1258" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>CLIP learns a shared embedding space for images and text by contrastively training image and text encoders to align matching pairs and separate mismatched pairs. Source: OpenAI.</figcaption>
+      </figure>
       <p>During training, for every batch of image-text pairs, the model compares image and text embeddings using cosine similarity. It learns to bring the embeddings of correct image-text pairs closer together while pushing apart the embeddings of incorrect image-text pairs (Radford et al., 2021). Essentially, the model learns associations between visual concepts and language without being explicitly trained for one specific computer vision task.</p>
       <p>One of the interesting properties of CLIP is that it can perform zero-shot classification. Given an image, the model can compare natural language prompt options and select the one that is the best match. In practice, this means one can use prompts such as &ldquo;a photo of a cat&rdquo; or &ldquo;a photo of a dog&rdquo; as candidate descriptions and select the one with the highest cosine similarity to the image embedding.</p>
+      <figure class="post-figure">
+        <picture>
+          <source srcset="zero.webp" type="image/webp">
+          <img src="zero.png" alt="Zero-shot learning diagram using semantic information for unseen categories" width="1300" height="792" loading="lazy" decoding="async">
+        </picture>
+        <figcaption>Zero-shot learning allows a model to classify an unseen category by using semantic information, such as attributes or natural language descriptions, rather than relying only on examples of that exact class. Source: ModulAI.</figcaption>
+      </figure>
       <p>This approach does not require hard-coding a set of classes into the model. Instead, class labels can be provided as natural language prompts to the text encoder.</p>
       <p>It is important to note that the usefulness of such approaches is highly contextual and depends on the exact task, prompt design, and distance of test examples from the training distribution. Nevertheless, such methods provide a valuable shift from fixed output classes toward reasoning about natural language descriptions.</p>
     </section>

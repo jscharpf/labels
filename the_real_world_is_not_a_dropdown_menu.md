@@ -23,6 +23,8 @@ Two major types of models used for these computer vision systems are Convolution
 
 **Image → CNN / ViT → fixed class label prediction**
 
+_A traditional CNN classifier extracts visual features from an image, passes them through a classifier, and outputs probabilities over a fixed set of classes. Source: adapted from IONOS Digital Guide._
+
 The major limitation of these vision systems is not necessarily the architecture itself. 
 
 It is the fixed set of output labels. While CNNs and ViTs can learn rich visual patterns, many supervised classification systems are still constrained to differentiate between a fixed set of classes.
@@ -53,9 +55,13 @@ Zero-shot image classification using natural language supervision is one approac
 
 CLIP, or Contrastive Language-Image Pre-training, uses a large-scale dataset of 400 million image-text pairs collected from the internet. The model uses an image encoder and a text encoder, both projecting their outputs into a shared embedding space (Radford et al., 2021).
 
+_CLIP learns a shared embedding space for images and text by contrastively training image and text encoders to align matching pairs and separate mismatched pairs. Source: OpenAI._
+
 During training, for every batch of image-text pairs, the model compares image and text embeddings using cosine similarity. It learns to bring the embeddings of correct image-text pairs closer together while pushing apart the embeddings of incorrect image-text pairs (Radford et al., 2021). Essentially, the model learns associations between visual concepts and language without being explicitly trained for one specific computer vision task.
 
 One of the interesting properties of CLIP is that it can perform zero-shot classification. Given an image, the model can compare natural language prompt options and select the one that is the best match. In practice, this means one can use prompts such as “a photo of a cat” or “a photo of a dog” as candidate descriptions and select the one with the highest cosine similarity to the image embedding.
+
+_Zero-shot learning allows a model to classify an unseen category by using semantic information, such as attributes or natural language descriptions, rather than relying only on examples of that exact class. Source: ModulAI._
 
 This approach does not require hard-coding a set of classes into the model. Instead, class labels can be provided as natural language prompts to the text encoder.
 
